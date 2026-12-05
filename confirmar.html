@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Presença - Aniversário da Emanuelly</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./estilo.css">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site">
+    <script defer src="./confirmar.js"></script>
+</head>
+<body class="page-confirmacao">
+
+    <!-- ============================================ -->
+    <!-- HEADER DA PÁGINA                             -->
+    <!-- ============================================ -->
+    <header class="header-confirmacao">
+        <a href="./" class="header-voltar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Voltar
+        </a>
+        <h1 class="header-titulo">Confirmar Presença</h1>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- CONTEÚDO                                     -->
+    <!-- ============================================ -->
+    <section class="form-section">
+        <div class="container-sm">
+
+            
+
+                <!-- Mensagem de sucesso -->
+                <div class="mensagem-sucesso" id="rsvp-resultado" hidden role="status" tabindex="-1">
+                    <div class="sucesso-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h2>Teste concluído!</h2>
+                    <p id="rsvp-acompanhante" hidden></p>
+                    <p>Sua resposta foi salva.</p>
+                    <a href="./" class="btn-principal" style="margin-top: 20px;">
+                        Voltar para a Página Inicial
+                    </a>
+                </div>
+
+            
+
+                <!-- Mensagem de boas-vindas -->
+                <div class="form-intro fade-in">
+                    <p class="aviso-previa">Sua resposta será vista apenas pela organização da festa.</p>
+                    <h2>Olá!</h2>
+                    <p>Estamos muito felizes em contar com sua presença.
+                       Preencha os dados abaixo para confirmar se você virá à festa.</p>
+                </div>
+
+                
+                    
+                
+
+                <!-- Formulário de confirmação de presença -->
+                <form autocomplete="off" class="form-confirmacao">
+
+                    <!-- Campo: Nome Completo -->
+                    <div class="campo-grupo fade-in-up">
+                        <label for="nome" class="campo-label">
+                            Nome Completo <span class="obrigatorio">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="nome" maxlength="100" minlength="2" autocomplete="name"
+                            name="nome"
+                            class="campo-input"
+                            placeholder="Digite seu nome completo"
+                            value=""
+                            required
+                        >
+                    </div>
+
+                    <!-- Campo: Telefone (opcional) -->
+                    <div class="campo-grupo fade-in-up delay-1">
+                        <label for="telefone" class="campo-label">
+                            Telefone <span class="opcional">(opcional)</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="telefone" maxlength="25" autocomplete="tel"
+                            name="telefone"
+                            class="campo-input"
+                            placeholder="(00) 00000-0000"
+                            value=""
+                        >
+                    </div>
+
+                    <!-- Campo: Vai comparecer? -->
+                    <div class="campo-grupo fade-in-up delay-2">
+                        <label class="campo-label">
+                            Vai comparecer? <span class="obrigatorio">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="vai_comparecer" value="Sim" id="sim"
+                                     required>
+                                <span class="radio-custom"></span>
+                                <span class="radio-texto">Sim, vou comparecer!</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="vai_comparecer" value="Nao" id="nao"
+                                    >
+                                <span class="radio-custom"></span>
+                                <span class="radio-texto">Não poderei ir</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo" id="grupo-acompanhante" hidden>
+                        <p class="campo-label">Acompanhantes <span class="opcional">(opcional)</span></p>
+                        <div id="lista-acompanhantes"></div>
+                        <button type="button" class="acao-acompanhante" id="adicionar-acompanhante" aria-describedby="limite-acompanhantes" disabled>+ Adicionar acompanhante</button>
+                        <p class="limite-acompanhantes" id="limite-acompanhantes" role="status">0 de 4 acompanhantes. Máximo de 4 por convidado.</p>
+                    </div>
+                    <template id="modelo-acompanhante">
+                        <div class="item-acompanhante">
+                            <label class="campo-label"></label>
+                            <div class="linha-acompanhante">
+                                <input type="text" name="acompanhantes[]" class="campo-input" placeholder="Nome do acompanhante" maxlength="100">
+                                <button type="button" class="acao-acompanhante remover-acompanhante">Remover</button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Botão de Enviar -->
+                    <div class="campo-grupo fade-in-up delay-3">
+                        <p id="rsvp-erro" role="alert" hidden></p><button type="submit" class="btn-enviar" id="btnEnviar" disabled>
+                            <span class="btn-texto">Confirmar</span>
+                        </button>
+                    </div>
+                <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div></form>
+
+            
+
+        </div>
+    </section>
+
+</body>
+</html>

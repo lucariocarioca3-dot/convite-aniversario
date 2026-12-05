@@ -1,0 +1,102 @@
+const form = document.querySelector('.form-confirmacao');
+const resultado = document.getElementById('rsvp-resultado');
+const avisoAcompanhantes = document.getElementById('rsvp-acompanhante');
+const sim = document.getElementById('sim');
+const grupo = document.getElementById('grupo-acompanhante');
+const lista = document.getElementById('lista-acompanhantes');
+const adicionar = document.getElementById('adicionar-acompanhante');
+const modelo = document.getElementById('modelo-acompanhante');
+const limiteAviso = document.getElementById('limite-acompanhantes');
+const LIMITE_ACOMPANHANTES = 4;
+let proximoId = 0;
+
+function atualizarLimite() {
+  const n = lista.childElementCount;
+  const cheio = n >= LIMITE_ACOMPANHANTES;
+  adicionar.disabled = !sim.checked || cheio;
+  limiteAviso.textContent = cheio
+    ? 'Limite de 4 acompanhantes atingido. Remova um para adicionar outro.'
+    : n + ' de 4 acompanhantes. Máximo de 4 por convidado.';
+}
+
+function renumerar() {
+  [...lista.children].forEach((linha, i) => {
+    linha.querySelector('label').textContent = 'Nome do acompanhante ' + (i + 1);
+    linha.querySelector('button').setAttribute('aria-label', 'Remover acompanhante ' + (i + 1));
+  });
+  atualizarLimite();
+}
+
+function atualizarAcompanhantes() {
+  grupo.hidden = !sim.checked;
+  if (!sim.checked) lista.replaceChildren();
+  atualizarLimite();
+}
+
+adicionar.addEventListener('click', () => {
+  if (!sim.checked || lista.childElementCount >= LIMITE_ACOMPANHANTES) return;
+  const linha = modelo.content.firstElementChild.cloneNode(true);
+  const input = linha.querySelector('input');
+  input.required = true;
+  input.minLength = 2;
+  input.id = 'acompanhante-' + (++proximoId);
+  linha.querySelector('label').htmlFor = input.id;
+  linha.querySelector('button').addEventListener('click', () => {
+    const vizinho = linha.nextElementSibling || linha.previousElementSibling;
+    linha.remove();
+    renumerar();
+    (vizinho?.querySelector('input') || adicionar).focus();
+  });
+  lista.append(linha);
+  renumerar();
+  input.focus();
+});
+
+for (const radio of form.querySelectorAll('input[name="vai_comparecer"]')) {
+  radio.addEventListener('change', atualizarAcompanhantes);
+}
+window.addEventListener('pageshow', atualizarAcompanhantes);
+atualizarAcompanhantes();
+
+const enviar = document.getElementById('btnEnviar');
+const erro = document.getElementById('rsvp-erro');
+const api = 'https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site/api/rsvp';
+let pending = false;
+let lastAttempt = null;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (pending) return;
+  erro.hidden = true;
+  const fields = new FormData(form);
+  const acompanhantes = sim.checked ? [...lista.querySelectorAll('input')].map(i => i.value.trim()) : [];
+  const data = {nome:fields.get('nome').trim(),telefone:fields.get('telefone').trim(),
+    presenca:fields.get('vai_comparecer'),acompanhantes,website:fields.get('website')};
+  const snapshot = JSON.stringify(data);
+  if (lastAttempt?.snapshot !== snapshot) lastAttempt = {snapshot,id:crypto.randomUUID()};
+  const status = enviar.querySelector('.btn-texto');
+  pending = true;
+  enviar.disabled = true;
+  status.textContent = 'Salvando…';
+  try {
+    const response = await fetch(api, {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id:lastAttempt.id}),signal:AbortSignal.timeout(20000)});
+    if (!response.ok) throw new Error(response.status === 422 ? 'Confira o nome, o telefone e os nomes dos acompanhantes.' : 'Não consegui salvar sua resposta. Tente de novo.');
+    if (!(await response.json()).ok) throw new Error('Não consegui salvar sua resposta. Tente de novo.');
+    const n = acompanhantes.length;
+    avisoAcompanhantes.hidden = !n;
+    avisoAcompanhantes.textContent = n === 1 ? '1 acompanhante incluído.' : n + ' acompanhantes incluídos.';
+    form.reset();
+    atualizarAcompanhantes();
+    form.hidden = true;
+    document.querySelector('.form-intro').hidden = true;
+    resultado.hidden = false;
+    resultado.focus();
+  } catch (error) {
+    erro.textContent = error.message.startsWith('Confira') ? error.message : 'Não consegui salvar sua resposta. Seus dados continuam no formulário. Tente de novo.';
+    erro.hidden = false;
+  } finally {
+    pending = false;
+    enviar.disabled = false;
+    status.textContent = 'Confirmar';
+  }
+});
+enviar.disabled = false;

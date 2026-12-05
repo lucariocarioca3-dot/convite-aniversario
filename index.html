@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário da Emanuelly</title>
+    
+    <!-- Google Fonts para tipografia elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Nosso CSS -->
+    <link rel="stylesheet" href="./estilo.css">
+    <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION - Parte principal da página     -->
+    <!-- ============================================ -->
+    <section class="hero">
+        <div class="hero-conteudo">
+            <p class="hero-subtitulo fade-in">Você está convidado(a) para a festa de</p>
+            <h1 class="hero-nome fade-in delay-1">Emanuelly</h1>
+            <p class="hero-sobrenome fade-in delay-2">Della Noce Nonato Ribeiro</p>
+            <div class="hero-divider fade-in delay-3"></div>
+            <p class="hero-aniversario fade-in delay-4">comemora seus anos</p>
+            <div class="hero-idade fade-in delay-5">
+                <span class="numero-idade" id="idade">18</span>
+                <span class="texto-idade">anos</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>role para baixo</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SEÇÃO DE INFORMAÇÕES DA FESTA                -->
+    <!-- ============================================ -->
+    <section class="info-section" id="informacoes">
+        <div class="container">
+            <h2 class="secao-titulo">Detalhes do Evento</h2>
+            <div class="divider"></div>
+            
+            <div class="info-grid">
+                <!-- Card: Data -->
+                <div class="info-card fade-in-up">
+                    <div class="info-card-icone">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Data</h3>
+                    <p class="info-destaque">24 de Abril de 2027</p>
+                    <p class="info-detalhe">Sábado</p>
+                </div>
+
+                <!-- Card: Horário -->
+                <div class="info-card fade-in-up delay-1">
+                    <div class="info-card-icone">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Horário</h3>
+                    <p class="info-destaque">20:00h</p>
+                    <p class="info-detalhe">À partir das 19:30h</p>
+                </div>
+
+                <!-- Card: Local -->
+                <div class="info-card fade-in-up delay-2">
+                    <div class="info-card-icone">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Local</h3>
+                    <p class="info-destaque">Espaço de Eventos</p>
+                    <p class="info-detalhe">Rua das Flores, 123 - Centro</p>
+                </div>
+            </div>
+
+            <!-- Botão Google Maps -->
+            <div class="maps-btn-container fade-in-up delay-3">
+                <a href="https://maps.google.com/?q=Rua+das+Flores+123+Centro" 
+                   target="_blank" 
+                   class="btn-maps">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Ver Localização no Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SEÇÃO DO CONTADOR REGRESSIVO                 -->
+    <!-- ============================================ -->
+    <section class="contador-section" id="contador">
+        <div class="container">
+            <h2 class="secao-titulo light">Falta pouco!</h2>
+            <div class="divider light"></div>
+            
+            <div class="contador-grid">
+                <div class="contador-item">
+                    <span class="contador-numero" id="dias">00</span>
+                    <span class="contador-label">Dias</span>
+                </div>
+                <div class="contador-separador">:</div>
+                <div class="contador-item">
+                    <span class="contador-numero" id="horas">00</span>
+                    <span class="contador-label">Horas</span>
+                </div>
+                <div class="contador-separador">:</div>
+                <div class="contador-item">
+                    <span class="contador-numero" id="minutos">00</span>
+                    <span class="contador-label">Minutos</span>
+                </div>
+                <div class="contador-separador">:</div>
+                <div class="contador-item">
+                    <span class="contador-numero" id="segundos">00</span>
+                    <span class="contador-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SEÇÃO DE CONVOITE E CTA                      -->
+    <!-- ============================================ -->
+    <section class="convite-section" id="convite">
+        <div class="container">
+            <div class="convite-card">
+                <p class="convite-frase">Sua presença é o melhor presente!</p>
+                <div class="divider"></div>
+                <p class="convite-texto">
+                    Venha celebrar este momento especial comigo. 
+                    Sua companhia tornará esta noite ainda mais inesquecível.
+                </p>
+                
+                <!-- Botão principal de confirmação -->
+                <a href="./confirmar.html" class="btn-principal">
+                    <span>Confirmar Presença</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- RODAPÉ                                       -->
+    <!-- ============================================ -->
+    <footer class="rodape">
+        <div class="container">
+            <p class="rodape-texto">Aniversário da Emanuelly Della Noce Nonato Ribeiro</p>
+            <p class="rodape-detalhe">Com carinho, para você que faz parte deste momento especial</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="./main.js"></script>
+</body>
+</html>
