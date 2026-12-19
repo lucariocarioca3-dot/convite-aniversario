@@ -132,12 +132,29 @@
   #entrada-carta .carta-aba-verso{display:none}
   #entrada-carta .carta-papel{transform:none}
 }
+
+/* A segunda parte da rolagem aproxima a escrita e vira a cor da próxima página. */
+#entrada-carta.com-movimento { height: 320vh; height: 320svh; }
+#entrada-carta .carta-papel { transform-origin:50% 43%; }
+#entrada-carta .carta-transicao {
+  opacity:0;transform:scale(.002);transform-origin:center;
+  position:absolute;inset:50% auto auto 50%;width:211vmax;height:211vmax;
+  margin:-105.5vmax 0 0 -105.5vmax;border-radius:50%;z-index:8;pointer-events:none;
+  background:linear-gradient(135deg,#35101a 0%,#4c1421 50%,#681d2d 100%);
+  will-change:transform,opacity;
+}
+#convite-principal.carta-pos-hero .hero-conteudo{will-change:opacity,transform}
+@media(max-width:600px){#entrada-carta.com-movimento{height:263vh;height:263svh}}
+@media(prefers-reduced-motion:reduce){
+  #entrada-carta.com-movimento{height:auto}
+  #entrada-carta .carta-transicao{display:none}
+}
 </style>
 </head>
 <body>
 <!-- Abertura em envelope, separada do conteúdo original -->
 <section id="entrada-carta" aria-label="Abra o convite de aniversário">
-  <div class="carta-palco"><div class="carta-centro">
+  <div class="carta-palco"><div class="carta-transicao" aria-hidden="true"></div><div class="carta-centro">
     <div class="carta-moldura">
       <div class="carta-corpo" aria-hidden="true"></div>
       <div class="carta-papel" tabindex="-1"><span>FESTA DE 18 ANOS</span><strong>Você está convidado.</strong><span>24 DE ABRIL DE 2027</span></div>
@@ -304,6 +321,7 @@
     <!-- JavaScript -->
     <script src="./main.js"></script>
 <script id="animacao-entrada-carta">
+
 (() => {
   const abertura=document.getElementById('entrada-carta');
   const hero=document.getElementById('convite-principal');
@@ -311,8 +329,8 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const select=name=>abertura.querySelector('.carta-'+name);
   const papel=select('papel'), selo=select('selo'), aba=select('aba'), verso=select('aba-verso');
-  const frente=select('frente'), corpo=select('corpo'), link=select('abrir');
-  const parts=[papel,selo,aba,verso,frente,corpo];
+  const frente=select('frente'), corpo=select('corpo'), link=select('abrir'), vinho=select('transicao');
+  const parts=[papel,selo,aba,verso,frente,corpo,vinho,link];
   const clamp=x=>Math.min(1,Math.max(0,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
   const segment=(p,start,end)=>smooth((p-start)/(end-start));
@@ -332,7 +350,11 @@
     paperHeight=Math.max(1,papel.offsetHeight);
     envelopeHeight=Math.max(1,corpo.offsetHeight);
   }
-  function render(p){
+  function render(progress){
+    const p=clamp(progress/.54);
+    const aproxima=segment(progress,.62,.94);
+    const cobertura=segment(progress,.745,.985);
+    const sumir=segment(progress,.70,.80);
     const seal=segment(p,0,.36), flap=segment(p,.08,.67);
     const rise=segment(p,.19,.89), lower=segment(p,.40,1);
     const paperDrop=segment(p,.80,1), opacity=1-.81*segment(p,.47,1);
@@ -343,16 +365,21 @@
     aba.style.transform='translate3d(0,'+push+'px,0) rotateX('+angle+'deg)';
     verso.style.transform='translate3d(0,'+push+'px,0) rotateX('+(180+angle)+'deg)';
     frente.style.transform=corpo.style.transform='translate3d(0,'+push+'px,0)';
-    frente.style.opacity=corpo.style.opacity=String(opacity);
-    aba.style.opacity=verso.style.opacity=String(opacity);
-    papel.style.transform='translate3d(0,'+lift+'px,0) rotate('+(-2.6*rise+2.6*paperDrop)+'deg)';
+    frente.style.opacity=corpo.style.opacity=String(opacity*(1-sumir));
+    aba.style.opacity=verso.style.opacity=String(opacity*(1-sumir));
+    papel.style.transform='translate3d(0,'+lift+'px,0) rotate('+(-2.6*rise+2.6*paperDrop)+'deg) scale('+(1+11*aproxima*aproxima)+')';
+    papel.style.opacity=String(1-segment(progress,.91,1));
+    vinho.style.transform='scale('+(.002+1.04*cobertura)+')';
+    vinho.style.opacity=String(segment(progress,.755,.805));
+    link.style.opacity=String(1-sumir);
+    link.style.visibility=sumir>.99?'hidden':'';
     selo.style.transform='translate3d(-50%,calc(-50% + '+(seal*38)+'px),0) rotate('+(seal*19)+'deg)';
     selo.style.opacity=String(1-seal);
   }
   function draw(now){
     frame=0;
     if(reduce.matches)return;
-    const y=scrollY,destino=clamp((y-start)/(travel*.76));
+    const y=scrollY,destino=clamp((y-start)/(travel*.965));
     const dt=Math.max(1,Math.min(32,now-last||16.7));
     last=now;
     const diff=destino-exibido;
@@ -366,10 +393,11 @@
     render(exibido);
     const local=y-heroStart;
     if(local>-viewport*.89&&!seen){seen=true;hero.classList.remove('carta-aguarda');}
-    const old=clamp(local/viewport);
-    hero.style.setProperty('--carta-hero-alpha',String(1-old));
-    hero.style.setProperty('--carta-hero-y',Math.round(old*viewport*.3)+'px');
-    botao(exibido>=.995);
+    const aparecendo=segment(1+local/viewport,.19,.98);
+    const saindo=segment(local/viewport,.09,.95);
+    hero.style.setProperty('--carta-hero-alpha',String(aparecendo*(1-saindo)));
+    hero.style.setProperty('--carta-hero-y',Math.round(-56*(1-aparecendo)+saindo*40)+'px');
+    botao(exibido>=.539);
     if (aberta&&solicitada){
       if(peloTeclado)papel.focus({preventScroll:true});
       solicitada=false;
@@ -382,12 +410,12 @@
     abertura.classList.toggle('com-movimento',!reduce.matches);
     hero.classList.toggle('carta-aguarda',!reduce.matches&&!seen);
     if(reduce.matches){
-      for(const part of parts){part.style.removeProperty('transform');part.style.removeProperty('opacity');}
+      for(const part of parts){part.style.removeProperty('transform');part.style.removeProperty('opacity');part.style.removeProperty('visibility');}
       botao(true);
       return;
     }
     dimensions();
-    exibido=clamp((scrollY-start)/(travel*.76));
+    exibido=clamp((scrollY-start)/(travel*.965));
     draw(performance.now());
   }
   link.addEventListener('click',event=>{
@@ -396,13 +424,14 @@
     solicitada=true;
     peloTeclado=event.detail===0;
     dimensions();
-    scrollTo({top:Math.round(start+travel*.84),behavior:'smooth'});
+    scrollTo({top:Math.round(start+travel*.55),behavior:'smooth'});
   });
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',()=>{if(!reduce.matches){dimensions();schedule();}},{passive:true});
   reduce.addEventListener?.('change',mode);
   mode();
 })();
+
 </script>
 </body>
 </html>
