@@ -1472,3 +1472,53 @@ body {
 .page-confirmacao { accent-color: #315443; }
 .page-confirmacao select.campo-input option:checked { color: #fff; background-color: #315443; }
 :where(a, button, input, select, textarea) { -webkit-tap-highlight-color: rgba(49, 84, 67, .16); }
+
+/* Os cartões são renderizações das páginas originais fornecidas no PDF. */
+.pdf-leitura{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+#convite-principal .hero-conteudo.arte-pdf-capa{
+  width:min(100%,28rem,calc((100svh - 6.3rem)*.6274));min-width:min(100%,13rem);
+  padding:0;border:0;border-radius:0;
+}
+.pdf-arte{display:block;width:100%;height:auto;}
+.pdf-fantasia{
+  padding:clamp(2rem,5vw,4.5rem) 1rem;background:#52090b;display:grid;place-items:center;
+}
+.pdf-fantasia .pdf-arte{width:min(100%,28rem);}
+.page-confirmacao{
+  --rsvp-azul:#a4b5c8;--rsvp-marinho:#34415b;--rsvp-vinho:#52090b;--rsvp-marfim:#fbf5e8;
+  --dourado:var(--rsvp-vinho);--dourado-claro:#76232a;--dourado-escuro:#4e0a0f;
+  background:var(--rsvp-azul);color:var(--rsvp-marinho);
+}
+.page-confirmacao .header-confirmacao{
+  --dourado:var(--rsvp-marfim);--dourado-claro:var(--rsvp-marfim);
+  background:var(--rsvp-vinho);color:var(--rsvp-marfim);
+}
+.page-confirmacao .form-section{padding:clamp(1rem,4vw,3rem) clamp(1rem,4vw,2.5rem);max-width:69rem;margin-inline:auto}
+.page-confirmacao .form-section .container-sm{
+  min-width:0;width:100%;max-width:42rem;padding:clamp(1rem,4vw,2.35rem);
+  background:var(--rsvp-marfim);border:1px solid #71829a;border-radius:2rem 2rem .85rem .85rem;
+  box-shadow:0 15px 35px #34415b1c
+}
+.page-confirmacao .form-intro{margin-bottom:1.6rem}
+.page-confirmacao .campo-label{color:#34415b}
+.page-confirmacao .campo-input,.page-confirmacao .radio-option{border-color:#8090a5;background:#fffaf0;color:#27334b}
+.page-confirmacao .campo-input:focus,.page-confirmacao .acao-acompanhante:focus-visible{outline:2px solid var(--rsvp-vinho);outline-offset:2px}
+.page-confirmacao .item-acompanhante{background:#fbf5e8;border:1px solid #8e9db1;padding:.8rem;border-radius:.6rem;}
+.page-confirmacao #grupo-acompanhante{background:#e7edf4;border:1px solid #8293aa;border-radius:.85rem;padding:clamp(.8rem,3vw,1.2rem);min-width:0}
+.page-confirmacao .linha-acompanhante{flex-wrap:wrap}
+.page-confirmacao .linha-acompanhante input{flex:1 1 12rem;min-width:0}
+.page-confirmacao .item-acompanhante select{max-width:100%;min-height:44px}
+.page-confirmacao .acao-acompanhante{color:var(--rsvp-vinho);background:#fffaf0;border-color:#964f55;font-weight:700}
+.page-confirmacao .acao-acompanhante:hover:not(:disabled){background:#f3dfdf}
+.page-confirmacao .limite-acompanhantes{color:#34415b}
+.page-confirmacao .btn-enviar:not(:disabled),.page-confirmacao .btn-principal{background:var(--rsvp-vinho);color:var(--rsvp-marfim)}
+.rsvp-pdf-arte{display:none}
+@media(min-width:900px){
+  .page-confirmacao .form-section{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(440px,1fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:start}
+  .rsvp-pdf-arte{display:block;padding-top:1rem}
+  .rsvp-pdf-arte img{width:100%;height:auto;display:block}
+}
+
+.page-confirmacao .radio-option input:not(:checked) ~ .radio-custom{border-color:#7f90a7}
