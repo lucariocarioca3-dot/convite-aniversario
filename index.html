@@ -165,14 +165,13 @@
 .ramagem span:nth-child(2){top:0;right:0;transform:scaleX(-1)}
 .ramagem span:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
 .ramagem span:nth-child(4){bottom:0;right:0;transform:scale(-1)}
-#convite-principal .hero-subtitulo,#convite-principal .hero-sobrenome,#convite-principal .hero-aniversario,#convite-principal .texto-idade{color:var(--tema-ouro)}
-#convite-principal .hero-subtitulo{font:600 clamp(.95rem,3.3vw,1.25rem)/1.35 Fraunces,Georgia,serif;letter-spacing:.015em;text-transform:none;margin:0 0 1rem}
+#convite-principal .hero-sobrenome,#convite-principal .hero-aniversario,#convite-principal .texto-idade{color:var(--tema-ouro)}
 #convite-principal .hero-nome{color:var(--tema-marfim);font:400 clamp(2.15rem,8.8vw,4.2rem)/1.12 "Caveat Brush",cursive;font-variant-caps:small-caps;font-style:oblique;letter-spacing:.045em;text-shadow:none;margin:0}
 #convite-principal .hero-sobrenome{font-size:clamp(.79rem,2.7vw,1.1rem);margin:.55rem 0 0}
 #convite-principal .hero-divider{margin:1.1rem auto .7rem;background:linear-gradient(90deg,transparent,#f3e3bc,transparent)}
-#convite-principal .hero-aniversario{margin:0;font-size:.87rem}
+#convite-principal .hero-aniversario{margin:0 0 .3rem;font-size:clamp(1.18rem,4.9vw,1.72rem);line-height:1.15}
 #convite-principal .hero-idade{display:flex;justify-content:center;align-items:baseline;gap:.45rem;color:var(--tema-marfim);background:none;-webkit-text-fill-color:currentColor;margin:0 auto}
-#convite-principal .numero-idade{font:400 clamp(4.25rem,18vw,8.6rem)/.95 "Playfair Display",Georgia,serif;color:var(--tema-marfim);background:none;-webkit-text-fill-color:currentColor}
+#convite-principal .numero-idade{font:600 clamp(4.25rem,17.5vw,7.9rem)/.95 Fraunces,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.055em;color:var(--tema-marfim);background:none;-webkit-text-fill-color:currentColor}
 #convite-principal .texto-idade{font-size:1rem;font-style:italic;letter-spacing:0}
 .bolo-editorial{display:block;width:clamp(3.75rem,12vw,5.25rem);height:auto;margin:1.05rem auto 0;color:var(--tema-ouro)}
 #informacoes,#convite{background:var(--tema-marfim);color:var(--tema-tinta);padding-block:clamp(3rem,8vw,6rem)}
@@ -229,7 +228,6 @@ body #convite-principal .hero-conteudo::before{
     <!-- ============================================ -->
     <section class="hero" id="convite-principal">
         <div class="hero-conteudo"><div class="ramagem" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <p class="hero-subtitulo fade-in">Você está convidado(a) para a festa de</p>
             <h1 class="hero-nome fade-in delay-1">Emanuelly</h1>
             <p class="hero-sobrenome fade-in delay-2">Della Noce Nonato Ribeiro</p>
             <div class="hero-divider fade-in delay-3"></div>
