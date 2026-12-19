@@ -9,9 +9,9 @@
  * PALETA DE CORES:
  * - Branco:     #f6efe4 (fundo principal)
  * - Preto:      #30161d (textos principais)
- * - Dourado:    #426578 (destaques, ornamentos)
- * - Azul escuro:#4c1421 (fundos escuros, sidebar)
- * - Cinza:      #d5e5ed (fundos alternados)
+ * - Dourado:    #315443 (destaques, ornamentos)
+ * - Vinho escuro:#4c1421 (fundos escuros, sidebar)
+ * - Cinza:      #dce9da (fundos alternados)
  *              #54434a (textos secundários)
  * 
  * FONTES:
@@ -33,13 +33,13 @@
     /* Cores principais */
     --branco: #f6efe4;
     --preto: #30161d;
-    --dourado: #426578;
-    --dourado-claro: #4e6b7b;
-    --dourado-escuro: #2f4d5f;
+    --dourado: #315443;
+    --dourado-claro: #41664e;
+    --dourado-escuro: #213e30;
     --azul-escuro: #4c1421;
     --azul-profundo: #35101a;
-    --cinza-claro: #d5e5ed;
-    --cinza-medio: #a2bbc9;
+    --cinza-claro: #dce9da;
+    --cinza-medio: #a7bfa7;
     --cinza-texto: #54434a;
     --verde: #2E7D32;
     --vermelho: #C62828;
@@ -208,8 +208,8 @@ body {
     right: 0;
     bottom: 0;
     background: 
-        radial-gradient(ellipse at 20% 50%, rgba(66, 101, 120, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 50%, rgba(66, 101, 120, 0.08) 0%, transparent 50%);
+        radial-gradient(ellipse at 20% 50%, rgba(49, 84, 67, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(49, 84, 67, 0.08) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -225,8 +225,8 @@ body {
             45deg,
             transparent,
             transparent 100px,
-            rgba(66, 101, 120, 0.02) 100px,
-            rgba(66, 101, 120, 0.02) 101px
+            rgba(49, 84, 67, 0.02) 100px,
+            rgba(49, 84, 67, 0.02) 101px
         );
     pointer-events: none;
     animation: shimmer 20s linear infinite;
@@ -372,7 +372,7 @@ body {
     width: 70px;
     height: 70px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(66, 101, 120, 0.1), rgba(66, 101, 120, 0.05));
+    background: linear-gradient(135deg, rgba(49, 84, 67, 0.1), rgba(49, 84, 67, 0.05));
     color: var(--dourado);
     margin-bottom: var(--espacamento-medio);
 }
@@ -528,12 +528,12 @@ body {
     text-transform: uppercase;
     cursor: pointer;
     transition: var(--transicao);
-    box-shadow: 0 4px 15px rgba(66, 101, 120, 0.4);
+    box-shadow: 0 4px 15px rgba(49, 84, 67, 0.4);
 }
 
 .btn-principal:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(66, 101, 120, 0.5);
+    box-shadow: 0 6px 25px rgba(49, 84, 67, 0.5);
     background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
 }
 
@@ -656,7 +656,7 @@ body {
 .campo-input:focus {
     outline: none;
     border-color: var(--dourado);
-    box-shadow: 0 0 0 3px rgba(66, 101, 120, 0.15);
+    box-shadow: 0 0 0 3px rgba(49, 84, 67, 0.15);
 }
 
 .campo-input::placeholder {
@@ -744,12 +744,12 @@ body {
     letter-spacing: 2px;
     cursor: pointer;
     transition: var(--transicao);
-    box-shadow: 0 4px 15px rgba(66, 101, 120, 0.3);
+    box-shadow: 0 4px 15px rgba(49, 84, 67, 0.3);
 }
 
 .btn-enviar:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(66, 101, 120, 0.4);
+    box-shadow: 0 6px 25px rgba(49, 84, 67, 0.4);
 }
 
 .btn-enviar:active {
@@ -853,7 +853,7 @@ body {
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(66, 101, 120, 0.15), rgba(66, 101, 120, 0.05));
+    background: linear-gradient(135deg, rgba(49, 84, 67, 0.15), rgba(49, 84, 67, 0.05));
     color: var(--dourado);
     margin-bottom: var(--espacamento-medio);
 }
@@ -1046,7 +1046,7 @@ body {
 .stat-icone.azul { background: rgba(76, 20, 33, 0.1); color: var(--azul-escuro); }
 .stat-icone.verde { background: rgba(46, 125, 50, 0.1); color: var(--verde); }
 .stat-icone.vermelho { background: rgba(198, 40, 40, 0.1); color: var(--vermelho); }
-.stat-icone.dourado { background: rgba(66, 101, 120, 0.15); color: var(--dourado-escuro); }
+.stat-icone.dourado { background: rgba(49, 84, 67, 0.15); color: var(--dourado-escuro); }
 
 .stat-numero {
     display: block;
@@ -1328,7 +1328,7 @@ body {
 
 .btn-salvar:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(66, 101, 120, 0.3);
+    box-shadow: 0 4px 15px rgba(49, 84, 67, 0.3);
 }
 
 .btn-excluir {
@@ -1461,9 +1461,14 @@ body {
 .limite-acompanhantes { font-size: .9rem; margin: .55rem 0 0; }
 .acao-acompanhante:disabled { cursor: not-allowed; opacity: .65; }
 
-/* Azul-gelo nos detalhes das áreas em bordô. */
+/* Verde suave nos detalhes das áreas em bordô. */
 .hero, .contador-section, .rodape, .header-confirmacao {
-    --dourado: #d5e5ed;
+    --dourado: #dce9da;
     --dourado-claro: #f6efe4;
-    --dourado-escuro: #a2bbc9;
+    --dourado-escuro: #a7bfa7;
 }
+
+/* Mantém também os controles do formulário na paleta verde. */
+.page-confirmacao { accent-color: #315443; }
+.page-confirmacao select.campo-input option:checked { color: #fff; background-color: #315443; }
+:where(a, button, input, select, textarea) { -webkit-tap-highlight-color: rgba(49, 84, 67, .16); }
