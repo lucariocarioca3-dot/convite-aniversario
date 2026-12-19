@@ -105,6 +105,34 @@
   #convite-principal.carta-pos-hero .hero-conteudo{opacity:1!important;transform:none!important}
   #convite-principal.carta-aguarda .fade-in{animation-play-state:running}
 }
+
+/* Continuous motion: fixed layer order and two faces on the same rotating fold. */
+#entrada-carta.com-movimento { height: 256vh; height: 256svh; }
+#entrada-carta .carta-moldura { filter:none; }
+#entrada-carta .carta-corpo { box-shadow:inset 0 0 0 3px #b46f7c2d,inset 0 0 33px #1d07148c,0 26px 35px #20081188; }
+#entrada-carta .carta-aba,#entrada-carta .carta-aba-verso { backface-visibility:hidden; }
+#entrada-carta .carta-aba-verso {
+  position:absolute;inset:0 0 37%;z-index:2;transform-origin:top;
+  transform:translateY(54%) rotateX(3deg);
+  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:4px;
+  border:1px solid #986376;background:linear-gradient(150deg,#925466,#603043);
+  opacity:.25;
+}
+#entrada-carta.com-movimento .carta-papel,
+#entrada-carta.com-movimento:not(.carta-livre) .carta-papel { z-index:3; }
+#entrada-carta.com-movimento .carta-aba { z-index:5; }
+#entrada-carta.com-movimento .carta-papel,
+#entrada-carta.com-movimento .carta-selo,
+#entrada-carta.com-movimento .carta-aba,
+#entrada-carta.com-movimento .carta-aba-verso,
+#entrada-carta.com-movimento .carta-frente,
+#entrada-carta.com-movimento .carta-corpo { will-change:transform,opacity; }
+@media (max-width:600px){#entrada-carta.com-movimento{height:205vh;height:205svh}}
+@media (prefers-reduced-motion:reduce){
+  #entrada-carta.com-movimento{height:auto}
+  #entrada-carta .carta-aba-verso{display:none}
+  #entrada-carta .carta-papel{transform:none}
+}
 </style>
 </head>
 <body>
@@ -114,7 +142,7 @@
     <div class="carta-moldura">
       <div class="carta-corpo" aria-hidden="true"></div>
       <div class="carta-papel" tabindex="-1"><span>18 ANOS DE EMANUELLY</span><strong>Você está convidado!</strong><span>24 DE ABRIL DE 2027</span></div>
-      <div class="carta-frente" aria-hidden="true"></div><div class="carta-aba" aria-hidden="true"></div>
+      <div class="carta-frente" aria-hidden="true"></div><div class="carta-aba" aria-hidden="true"></div><div class="carta-aba-verso" aria-hidden="true"></div>
       <div class="carta-selo" aria-hidden="true"><b>E</b></div>
     </div>
     <a class="carta-abrir" href="#convite-principal">Abrir o convite</a>
@@ -283,79 +311,99 @@
   const hero=document.getElementById('convite-principal');
   if(!abertura||!hero||!window.matchMedia)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const select=name=>abertura.querySelector('.carta-'+name);
+  const papel=select('papel'), selo=select('selo'), aba=select('aba'), verso=select('aba-verso');
+  const frente=select('frente'), corpo=select('corpo'), link=select('abrir'), dica=select('instrucao');
+  const parts=[papel,selo,aba,verso,frente,corpo];
   const clamp=x=>Math.min(1,Math.max(0,x));
-  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-  const link=abertura.querySelector('.carta-abrir');
-  const papel=abertura.querySelector('.carta-papel');
-  const dica=abertura.querySelector('.carta-instrucao');
-  let pending=false, seen=false, aberta=false, solicitada=false, peloTeclado=false;
-  let exibido=null, instanteAnterior=null;
-  function atualizarBotao(full){
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+  const segment=(p,start,end)=>smooth((p-start)/(end-start));
+  let frame=0,exibido=0,last=0,start=0,travel=1,heroStart=0,viewport=1,paperHeight=1,envelopeHeight=1;
+  let aberta=false, seen=false, solicitada=false, peloTeclado=false;
+  hero.classList.add('carta-pos-hero');
+  function botao(full){
     aberta=full;
     const label=full?'Continuar para a festa':'Abrir o convite';
-    if(link.textContent!==label)link.textContent=label;
     const hint=full?'Leia a carta e role para continuar':'Role para abrir a carta';
+    if(link.textContent!==label)link.textContent=label;
     if(dica.textContent!==hint)dica.textContent=hint;
   }
-  hero.classList.add('carta-pos-hero');
-  function paint(agora=performance.now()){
-    pending=false;
-    const h=window.innerHeight, y=hero.getBoundingClientRect().top;
-    if(reduce.matches){
-      abertura.classList.remove('com-movimento');
-      abertura.classList.add('aba-alta','carta-livre');
-      atualizarBotao(true);
-      hero.classList.remove('carta-aguarda');
-      return;
-    }
-    const rect=abertura.getBoundingClientRect();
-    const destino=clamp(-rect.top/(Math.max(1,rect.height-h)*.75));
-    const delta=instanteAnterior===null ? 16.7 : Math.max(8,Math.min(50,agora-instanteAnterior));
-    instanteAnterior=agora;
-    if(exibido===null)exibido=destino;
-    else exibido+=(destino-exibido)*(1-Math.exp(-delta/116));
-    if(Math.abs(destino-exibido)<.0015)exibido=destino;
-    else schedule();
-    const p=exibido;
-    const flap=smooth((p-.08)/.52), paper=smooth((p-.23)/.53), seal=smooth(p/.28);
-    const repose=smooth((p-.72)/.28);
-    const front=smooth((p-.53)/.40);
-    abertura.style.setProperty('--abrir',flap.toFixed(4));
-    abertura.style.setProperty('--subir',paper.toFixed(4));
-    abertura.style.setProperty('--soltar',seal.toFixed(4));
-    abertura.style.setProperty('--repouso',repose.toFixed(4));
-    abertura.style.setProperty('--frente',front.toFixed(4));
-    abertura.classList.toggle('aba-alta',flap>.54);
-    abertura.classList.toggle('carta-livre',p>=.75);
-    if(p>=.995){
-      atualizarBotao(true);
-      if(solicitada&&peloTeclado)papel.focus({preventScroll:true});
-      solicitada=false;
-    }else atualizarBotao(false);
-    if(y < h*.88 && !seen){seen=true;hero.classList.remove('carta-aguarda');}
-    const original=clamp(-y/h);
-    hero.style.setProperty('--carta-hero-alpha',(1-original).toFixed(4));
-    hero.style.setProperty('--carta-hero-y',Math.round(original*h*.3)+'px');
+  function dimensions(){
+    viewport=innerHeight;
+    start=scrollY+abertura.getBoundingClientRect().top;
+    heroStart=scrollY+hero.getBoundingClientRect().top;
+    travel=Math.max(1,abertura.offsetHeight-viewport);
+    paperHeight=Math.max(1,papel.offsetHeight);
+    envelopeHeight=Math.max(1,corpo.offsetHeight);
   }
-  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint);}}
+  function render(p){
+    const seal=segment(p,0,.36), flap=segment(p,.08,.67);
+    const rise=segment(p,.19,.89), lower=segment(p,.40,1);
+    const paperDrop=segment(p,.80,1), opacity=1-.81*segment(p,.47,1);
+    const push=Math.round(lower*envelopeHeight*.66*100)/100;
+    const lift=(-.57*rise+.05*paperDrop)*paperHeight;
+    const angle=-178*flap;
+    // Both faces follow the same 3D fold. Their stacking order never changes.
+    aba.style.transform='translate3d(0,'+push+'px,0) rotateX('+angle+'deg)';
+    verso.style.transform='translate3d(0,'+push+'px,0) rotateX('+(180+angle)+'deg)';
+    frente.style.transform=corpo.style.transform='translate3d(0,'+push+'px,0)';
+    frente.style.opacity=corpo.style.opacity=String(opacity);
+    aba.style.opacity=verso.style.opacity=String(opacity);
+    papel.style.transform='translate3d(0,'+lift+'px,0) rotate('+(-2.6*rise+2.6*paperDrop)+'deg)';
+    selo.style.transform='translate3d(-50%,calc(-50% + '+(seal*38)+'px),0) rotate('+(seal*19)+'deg)';
+    selo.style.opacity=String(1-seal);
+  }
+  function draw(now){
+    frame=0;
+    if(reduce.matches)return;
+    const y=scrollY,destino=clamp((y-start)/(travel*.76));
+    const dt=Math.max(1,Math.min(32,now-last||16.7));
+    last=now;
+    const diff=destino-exibido;
+    if(Math.abs(diff)<.0015)exibido=destino;
+    else {
+      // Accelerate gently and cap the maximum distance per frame after a big wheel step.
+      const limit=dt*.00135, step=diff*(1-Math.exp(-dt/128));
+      exibido+=Math.sign(step)*Math.min(Math.abs(step),limit);
+      schedule();
+    }
+    render(exibido);
+    const local=y-heroStart;
+    if(local>-viewport*.89&&!seen){seen=true;hero.classList.remove('carta-aguarda');}
+    const old=clamp(local/viewport);
+    hero.style.setProperty('--carta-hero-alpha',String(1-old));
+    hero.style.setProperty('--carta-hero-y',Math.round(old*viewport*.3)+'px');
+    botao(exibido>=.995);
+    if (aberta&&solicitada){
+      if(peloTeclado)papel.focus({preventScroll:true});
+      solicitada=false;
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
   function mode(){
-    exibido=null;
-    instanteAnterior=null;
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;last=0;
     abertura.classList.toggle('com-movimento',!reduce.matches);
     hero.classList.toggle('carta-aguarda',!reduce.matches&&!seen);
-    paint();
+    if(reduce.matches){
+      for(const part of parts){part.style.removeProperty('transform');part.style.removeProperty('opacity');}
+      botao(true);
+      return;
+    }
+    dimensions();
+    exibido=clamp((scrollY-start)/(travel*.76));
+    draw(performance.now());
   }
   link.addEventListener('click',event=>{
-    if (event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || reduce.matches || aberta) return;
+    if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||reduce.matches||aberta)return;
     event.preventDefault();
     solicitada=true;
     peloTeclado=event.detail===0;
-    const rect=abertura.getBoundingClientRect();
-    const pos=window.scrollY+rect.top+Math.max(1,rect.height-window.innerHeight)*.83;
-    window.scrollTo({top:Math.round(pos),behavior:'smooth'});
+    dimensions();
+    scrollTo({top:Math.round(start+travel*.84),behavior:'smooth'});
   });
   addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule,{passive:true});
+  addEventListener('resize',()=>{if(!reduce.matches){dimensions();schedule();}},{passive:true});
   reduce.addEventListener?.('change',mode);
   mode();
 })();
