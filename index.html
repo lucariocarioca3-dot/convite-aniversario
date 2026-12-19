@@ -134,13 +134,18 @@
 }
 
 /* A segunda parte da rolagem aproxima a escrita e vira a cor da próxima página. */
+/* A mesma cor chapada nos dois lados evita uma linha no encontro das seções. */
+:root { --carta-fundo-vinho:#4c1421; }
+#convite-principal { background:var(--carta-fundo-vinho); }
+#convite-principal::before,
+#convite-principal::after { content:none; }
 #entrada-carta.com-movimento { height: 320vh; height: 320svh; }
 #entrada-carta .carta-papel { transform-origin:50% 43%; }
 #entrada-carta .carta-transicao {
   opacity:0;transform:scale(.002);transform-origin:center;
   position:absolute;inset:50% auto auto 50%;width:211vmax;height:211vmax;
   margin:-105.5vmax 0 0 -105.5vmax;border-radius:50%;z-index:8;pointer-events:none;
-  background:linear-gradient(135deg,#35101a 0%,#4c1421 50%,#681d2d 100%);
+  background:var(--carta-fundo-vinho);
   will-change:transform,opacity;
 }
 #convite-principal.carta-pos-hero .hero-conteudo{will-change:opacity,transform}
