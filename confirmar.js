@@ -8,6 +8,7 @@ const adicionar = document.getElementById('adicionar-acompanhante');
 const modelo = document.getElementById('modelo-acompanhante');
 const limiteAviso = document.getElementById('limite-acompanhantes');
 const LIMITE_ACOMPANHANTES = 4;
+const MARCA_CRIANCA = ' (criança até 11 anos)';
 let proximoId = 0;
 
 function atualizarLimite() {
@@ -22,6 +23,7 @@ function atualizarLimite() {
 function renumerar() {
   [...lista.children].forEach((linha, i) => {
     linha.querySelector('label').textContent = 'Nome do acompanhante ' + (i + 1);
+    linha.querySelector('.label-tipo-acompanhante').textContent = 'O acompanhante ' + (i + 1) + ' é criança (até 11 anos)?';
     linha.querySelector('button').setAttribute('aria-label', 'Remover acompanhante ' + (i + 1));
   });
   atualizarLimite();
@@ -41,6 +43,30 @@ adicionar.addEventListener('click', () => {
   input.minLength = 2;
   input.id = 'acompanhante-' + (++proximoId);
   linha.querySelector('label').htmlFor = input.id;
+  const campoTipo = document.createElement('div');
+  campoTipo.className = 'campo-grupo';
+  const labelTipo = document.createElement('label');
+  labelTipo.className = 'campo-label label-tipo-acompanhante';
+  const tipo = document.createElement('select');
+  tipo.className = 'campo-input';
+  tipo.id = input.id + '-tipo';
+  tipo.required = true;
+  labelTipo.htmlFor = tipo.id;
+  for (const [valor, rotulo] of [['', 'Selecione'], ['crianca', 'Sim, até 11 anos'], ['nao', 'Não, 12 anos ou mais']]) {
+    const opcao = document.createElement('option');
+    opcao.value = valor;
+    opcao.textContent = rotulo;
+    if (!valor) opcao.disabled = opcao.selected = true;
+    tipo.append(opcao);
+  }
+  function validarNome() {
+    const limite = tipo.value === 'crianca' ? 100 - MARCA_CRIANCA.length : 100;
+    input.setCustomValidity(input.value.trim().length > limite ? 'Use até ' + limite + ' caracteres para o nome deste acompanhante.' : '');
+  }
+  tipo.addEventListener('change', validarNome);
+  input.addEventListener('input', validarNome);
+  campoTipo.append(labelTipo, tipo);
+  linha.append(campoTipo);
   linha.querySelector('button').addEventListener('click', () => {
     const vizinho = linha.nextElementSibling || linha.previousElementSibling;
     linha.remove();
@@ -68,7 +94,12 @@ form.addEventListener('submit', async event => {
   if (pending) return;
   erro.hidden = true;
   const fields = new FormData(form);
-  const acompanhantes = sim.checked ? [...lista.querySelectorAll('input')].map(i => i.value.trim()) : [];
+  // O painel existente recebe uma lista de nomes. Anexe a indicação ao nome
+  // para que ela também apareça na lista da organização, sem pedir data de nascimento.
+  const acompanhantes = sim.checked ? [...lista.children].map(linha => {
+    const nome = linha.querySelector('input').value.trim();
+    return nome + (linha.querySelector('select').value === 'crianca' ? MARCA_CRIANCA : '');
+  }) : [];
   const data = {nome:fields.get('nome').trim(),telefone:fields.get('telefone').trim(),
     presenca:fields.get('vai_comparecer'),acompanhantes,website:fields.get('website')};
   const snapshot = JSON.stringify(data);
