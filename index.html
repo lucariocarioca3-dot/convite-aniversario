@@ -15,12 +15,12 @@
 <style id="estilo-entrada-carta">
 /* Entrada em envelope. Os seletores ficam restritos à abertura e ao hero original. */
 #entrada-carta{
-  --abrir:1;--subir:1;--soltar:1;--repouso:1;--papel:#fff4e4;--borda:#b78e78;
+  --abrir:1;--subir:1;--soltar:1;--repouso:1;--frente:1;--papel:#fff4e4;--borda:#b78e78;
   position:relative;isolation:isolate;color:var(--papel);
   background:radial-gradient(ellipse at 50% 46%,#315443 0%,#19382c 48%,#0d2119 100%);
   overflow:clip;
 }
-#entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;--repouso:0;height:182vh;height:182svh;overflow:visible}
+#entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;--repouso:0;--frente:0;height:242vh;height:242svh;overflow:visible}
 #entrada-carta .carta-palco{min-height:86vh;min-height:86svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
 #entrada-carta.com-movimento .carta-palco{position:sticky;top:0;min-height:100vh;min-height:100svh}
 #entrada-carta .carta-palco::before{
@@ -72,9 +72,9 @@
 #entrada-carta.aba-alta .carta-aba{z-index:2}
 #entrada-carta .carta-corpo,#entrada-carta .carta-frente{
   transform:translateY(calc(42% * var(--repouso)));
-  opacity:calc(1 - .65 * var(--repouso));
+  opacity:calc(1 - .65 * var(--frente));
 }
-#entrada-carta .carta-aba{transform:translateY(calc(50% * var(--repouso))) rotateX(calc(-177deg * var(--abrir)));opacity:calc(1 - .75 * var(--repouso))}
+#entrada-carta .carta-aba{transform:translateY(calc(50% * var(--repouso))) rotateX(calc(-177deg * var(--abrir)));opacity:calc(1 - .75 * var(--frente))}
 #entrada-carta .carta-papel{z-index:7}
 #entrada-carta.com-movimento:not(.carta-livre) .carta-papel{z-index:3}
 #entrada-carta .carta-papel:focus{outline:none}
@@ -97,7 +97,7 @@
 #entrada-carta .carta-instrucao{position:relative;z-index:7;color:#e2eadc;margin:0;font:400 .79rem Lato,Arial,sans-serif}
 #convite-principal.carta-pos-hero .hero-conteudo{opacity:var(--carta-hero-alpha,1)!important;transform:translateY(var(--carta-hero-y,0px))!important}
 #convite-principal.carta-aguarda .fade-in{animation-play-state:paused}
-@media (max-width:600px){#entrada-carta.com-movimento{height:155svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
+@media (max-width:600px){#entrada-carta.com-movimento{height:195svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
 @media (prefers-reduced-motion:reduce){
   #entrada-carta.com-movimento{height:auto}#entrada-carta .carta-instrucao{display:none}
   #entrada-carta.com-movimento .carta-palco{position:relative;min-height:72svh}
@@ -289,6 +289,7 @@
   const papel=abertura.querySelector('.carta-papel');
   const dica=abertura.querySelector('.carta-instrucao');
   let pending=false, seen=false, aberta=false, solicitada=false, peloTeclado=false;
+  let exibido=null, instanteAnterior=null;
   function atualizarBotao(full){
     aberta=full;
     const label=full?'Continuar para a festa':'Abrir o convite';
@@ -297,7 +298,7 @@
     if(dica.textContent!==hint)dica.textContent=hint;
   }
   hero.classList.add('carta-pos-hero');
-  function paint(){
+  function paint(agora=performance.now()){
     pending=false;
     const h=window.innerHeight, y=hero.getBoundingClientRect().top;
     if(reduce.matches){
@@ -308,15 +309,24 @@
       return;
     }
     const rect=abertura.getBoundingClientRect();
-    const p=clamp(-rect.top/(Math.max(1,rect.height-h)*.70));
-    const flap=smooth((p-.10)/.44), paper=smooth((p-.25)/.45), seal=smooth(p/.22);
-    const repose=smooth((p-.65)/.35);
+    const destino=clamp(-rect.top/(Math.max(1,rect.height-h)*.75));
+    const delta=instanteAnterior===null ? 16.7 : Math.max(8,Math.min(50,agora-instanteAnterior));
+    instanteAnterior=agora;
+    if(exibido===null)exibido=destino;
+    else exibido+=(destino-exibido)*(1-Math.exp(-delta/116));
+    if(Math.abs(destino-exibido)<.0015)exibido=destino;
+    else schedule();
+    const p=exibido;
+    const flap=smooth((p-.08)/.52), paper=smooth((p-.23)/.53), seal=smooth(p/.28);
+    const repose=smooth((p-.72)/.28);
+    const front=smooth((p-.53)/.40);
     abertura.style.setProperty('--abrir',flap.toFixed(4));
     abertura.style.setProperty('--subir',paper.toFixed(4));
     abertura.style.setProperty('--soltar',seal.toFixed(4));
     abertura.style.setProperty('--repouso',repose.toFixed(4));
+    abertura.style.setProperty('--frente',front.toFixed(4));
     abertura.classList.toggle('aba-alta',flap>.54);
-    abertura.classList.toggle('carta-livre',p>=.67);
+    abertura.classList.toggle('carta-livre',p>=.75);
     if(p>=.995){
       atualizarBotao(true);
       if(solicitada&&peloTeclado)papel.focus({preventScroll:true});
@@ -329,6 +339,8 @@
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(paint);}}
   function mode(){
+    exibido=null;
+    instanteAnterior=null;
     abertura.classList.toggle('com-movimento',!reduce.matches);
     hero.classList.toggle('carta-aguarda',!reduce.matches&&!seen);
     paint();
@@ -339,7 +351,7 @@
     solicitada=true;
     peloTeclado=event.detail===0;
     const rect=abertura.getBoundingClientRect();
-    const pos=window.scrollY+rect.top+Math.max(1,rect.height-window.innerHeight)*.76;
+    const pos=window.scrollY+rect.top+Math.max(1,rect.height-window.innerHeight)*.83;
     window.scrollTo({top:Math.round(pos),behavior:'smooth'});
   });
   addEventListener('scroll',schedule,{passive:true});
