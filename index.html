@@ -23,18 +23,13 @@
 #entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;--repouso:0;--frente:0;height:242vh;height:242svh;overflow:visible}
 #entrada-carta .carta-palco{min-height:86vh;min-height:86svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
 #entrada-carta.com-movimento .carta-palco{position:sticky;top:0;min-height:100vh;min-height:100svh}
-#entrada-carta.com-movimento .carta-palco::after{--moldura-altura:99svh}
 #entrada-carta .carta-palco::before{
   content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
   background:none
 }
 #entrada-carta .carta-palco::after{
-  content:"";position:absolute;pointer-events:none;
-  --moldura-largura:109vw;
-  --moldura-altura:90svh;
-  width:var(--moldura-altura);height:var(--moldura-largura);
-  top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);
-  background:url("./assets/moldura-envelope-vetor.svg") center/100% 100% no-repeat;
+  content:"";position:absolute;pointer-events:none;inset:clamp(11px,2vw,32px);
+  border:1px solid #d9b6993f;box-shadow:0 0 0 4px #34415b38,0 0 0 5px #d9b69924
 }
 #entrada-carta .carta-centro{position:relative;z-index:1}
 #entrada-carta .carta-moldura{width:min(100%,520px,70vh,75vw)}
@@ -108,7 +103,6 @@
 @media (prefers-reduced-motion:reduce){
   #entrada-carta.com-movimento{height:auto}
   #entrada-carta.com-movimento .carta-palco{position:relative;min-height:72svh}
-  #entrada-carta .carta-palco::after,#entrada-carta.com-movimento .carta-palco::after{--moldura-altura:76svh}
   #entrada-carta.com-movimento{--abrir:1;--subir:1;--soltar:1;--repouso:1}
   #convite-principal.carta-pos-hero .hero-conteudo{opacity:1!important;transform:none!important}
   #convite-principal.carta-aguarda .fade-in{animation-play-state:running}
