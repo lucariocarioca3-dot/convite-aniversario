@@ -15,21 +15,21 @@
 <style id="estilo-entrada-carta">
 /* Entrada em envelope. Os seletores ficam restritos à abertura e ao hero original. */
 #entrada-carta{
-  --abrir:1;--subir:1;--soltar:1;--papel:#fff4e4;--borda:#b78e78;
+  --abrir:1;--subir:1;--soltar:1;--repouso:1;--papel:#fff4e4;--borda:#b78e78;
   position:relative;isolation:isolate;color:var(--papel);
-  background:radial-gradient(ellipse at 50% 48%,#753246 0%,#481424 45%,#2c0a14 100%);
+  background:radial-gradient(ellipse at 50% 46%,#315443 0%,#19382c 48%,#0d2119 100%);
   overflow:clip;
 }
-#entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;height:160vh;height:160svh;overflow:visible}
+#entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;--repouso:0;height:182vh;height:182svh;overflow:visible}
 #entrada-carta .carta-palco{min-height:86vh;min-height:86svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
 #entrada-carta.com-movimento .carta-palco{position:sticky;top:0;min-height:100vh;min-height:100svh}
 #entrada-carta .carta-palco::before{
   content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 42%,#b2737240,transparent 64%),repeating-linear-gradient(114deg,#ffffff04 0 1px,transparent 1px 4px)
+  background:radial-gradient(ellipse at 50% 42%,#aac49d24,transparent 64%),repeating-linear-gradient(114deg,#ffffff04 0 1px,transparent 1px 4px)
 }
 #entrada-carta .carta-palco::after{
   content:"";position:absolute;pointer-events:none;inset:clamp(11px,2vw,32px);
-  border:1px solid #d9b6993f;box-shadow:0 0 0 4px #4e1c2464,0 0 0 5px #d9b69924
+  border:1px solid #d9b6993f;box-shadow:0 0 0 4px #10291b70,0 0 0 5px #d9b69924
 }
 #entrada-carta .carta-centro{
   display:flex;flex-direction:column;align-items:center;text-align:center;width:min(88vw,640px);
@@ -49,7 +49,7 @@
   padding:6%;overflow:hidden;text-align:center;color:#4c1421;
   border:1px solid #d9bca3;border-radius:3px;box-shadow:0 6px 14px #1e091a92,inset 0 0 16px #96735c44;
   background:repeating-linear-gradient(44deg,#aa826709 0 1px,transparent 1px 4px),radial-gradient(ellipse at 62% 32%,#fff8ec,#f4e2c9);
-  transform:translate3d(0,calc(-70% * var(--subir)),0) rotate(calc(-2deg * var(--subir)))
+  transform:translate3d(0,calc(-66% * var(--subir) + 64% * var(--repouso)),0) rotate(calc(-2deg * (var(--subir) - var(--repouso))))
 }
 #entrada-carta .carta-papel::before{content:"";position:absolute;inset:7px;border:1px solid #8b635568;box-shadow:0 0 0 3px #fff2dd,inset 0 0 0 3px #f0dcc5;pointer-events:none}
 #entrada-carta .carta-papel span{font:700 clamp(.52rem,1.5vw,.73rem) Lato,Arial,sans-serif;letter-spacing:.19em;line-height:1.3}
@@ -70,6 +70,14 @@
   box-shadow:inset 0 2px 4px #f2c5ca57
 }
 #entrada-carta.aba-alta .carta-aba{z-index:2}
+#entrada-carta .carta-corpo,#entrada-carta .carta-frente{
+  transform:translateY(calc(42% * var(--repouso)));
+  opacity:calc(1 - .65 * var(--repouso));
+}
+#entrada-carta .carta-aba{transform:translateY(calc(50% * var(--repouso))) rotateX(calc(-177deg * var(--abrir)));opacity:calc(1 - .75 * var(--repouso))}
+#entrada-carta .carta-papel{z-index:7}
+#entrada-carta.com-movimento:not(.carta-livre) .carta-papel{z-index:3}
+#entrada-carta .carta-papel:focus{outline:none}
 #entrada-carta .carta-selo{
   position:absolute;z-index:6;top:60%;left:50%;width:clamp(42px,11vw,75px);aspect-ratio:1;display:grid;place-items:center;
   border-radius:44% 55% 48% 52% / 49% 46% 54% 51%;border:1px solid #a64f5e;color:#f5d1c3;
@@ -82,18 +90,18 @@
 #entrada-carta .carta-abrir{
   z-index:7;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;
   margin:clamp(1.15rem,4vh,2.7rem) 0 .5rem;padding:.5rem 1.35rem;border:1px solid #d9b6999c;
-  color:var(--papel);font:700 .9rem Lato,Arial,sans-serif;text-decoration:none;background:#2e0b1b55
+  color:var(--papel);font:700 .9rem Lato,Arial,sans-serif;text-decoration:none;background:#10281e8c
 }
 #entrada-carta .carta-abrir:hover{background:var(--papel);color:#4c1421}
 #entrada-carta .carta-abrir:focus-visible{outline:2px solid var(--papel);outline-offset:4px}
-#entrada-carta .carta-instrucao{color:#e9cbd1;margin:0;font:400 .79rem Lato,Arial,sans-serif}
+#entrada-carta .carta-instrucao{position:relative;z-index:7;color:#e2eadc;margin:0;font:400 .79rem Lato,Arial,sans-serif}
 #convite-principal.carta-pos-hero .hero-conteudo{opacity:var(--carta-hero-alpha,1)!important;transform:translateY(var(--carta-hero-y,0px))!important}
 #convite-principal.carta-aguarda .fade-in{animation-play-state:paused}
-@media (max-width:600px){#entrada-carta.com-movimento{height:145svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
+@media (max-width:600px){#entrada-carta.com-movimento{height:155svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
 @media (prefers-reduced-motion:reduce){
   #entrada-carta.com-movimento{height:auto}#entrada-carta .carta-instrucao{display:none}
   #entrada-carta.com-movimento .carta-palco{position:relative;min-height:72svh}
-  #entrada-carta.com-movimento{--abrir:1;--subir:1;--soltar:1}
+  #entrada-carta.com-movimento{--abrir:1;--subir:1;--soltar:1;--repouso:1}
   #convite-principal.carta-pos-hero .hero-conteudo{opacity:1!important;transform:none!important}
   #convite-principal.carta-aguarda .fade-in{animation-play-state:running}
 }
@@ -105,7 +113,7 @@
   <div class="carta-palco"><div class="carta-centro">
     <div class="carta-moldura">
       <div class="carta-corpo" aria-hidden="true"></div>
-      <div class="carta-papel"><span>18 ANOS DE EMANUELLY</span><strong>Você está convidado!</strong><span>24 DE ABRIL DE 2027</span></div>
+      <div class="carta-papel" tabindex="-1"><span>18 ANOS DE EMANUELLY</span><strong>Você está convidado!</strong><span>24 DE ABRIL DE 2027</span></div>
       <div class="carta-frente" aria-hidden="true"></div><div class="carta-aba" aria-hidden="true"></div>
       <div class="carta-selo" aria-hidden="true"><b>E</b></div>
     </div>
@@ -277,24 +285,43 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=x=>Math.min(1,Math.max(0,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-  let pending=false, seen=false;
+  const link=abertura.querySelector('.carta-abrir');
+  const papel=abertura.querySelector('.carta-papel');
+  const dica=abertura.querySelector('.carta-instrucao');
+  let pending=false, seen=false, aberta=false, solicitada=false, peloTeclado=false;
+  function atualizarBotao(full){
+    aberta=full;
+    const label=full?'Continuar para a festa':'Abrir o convite';
+    if(link.textContent!==label)link.textContent=label;
+    const hint=full?'Leia a carta e role para continuar':'Role para abrir a carta';
+    if(dica.textContent!==hint)dica.textContent=hint;
+  }
   hero.classList.add('carta-pos-hero');
   function paint(){
     pending=false;
     const h=window.innerHeight, y=hero.getBoundingClientRect().top;
     if(reduce.matches){
       abertura.classList.remove('com-movimento');
-      abertura.classList.add('aba-alta');
+      abertura.classList.add('aba-alta','carta-livre');
+      atualizarBotao(true);
       hero.classList.remove('carta-aguarda');
       return;
     }
     const rect=abertura.getBoundingClientRect();
-    const p=clamp(-rect.top/Math.max(1,rect.height-h));
-    const flap=smooth((p-.12)/.49), paper=smooth((p-.32)/.56), seal=smooth(p/.25);
+    const p=clamp(-rect.top/(Math.max(1,rect.height-h)*.70));
+    const flap=smooth((p-.10)/.44), paper=smooth((p-.25)/.45), seal=smooth(p/.22);
+    const repose=smooth((p-.65)/.35);
     abertura.style.setProperty('--abrir',flap.toFixed(4));
     abertura.style.setProperty('--subir',paper.toFixed(4));
     abertura.style.setProperty('--soltar',seal.toFixed(4));
+    abertura.style.setProperty('--repouso',repose.toFixed(4));
     abertura.classList.toggle('aba-alta',flap>.54);
+    abertura.classList.toggle('carta-livre',p>=.67);
+    if(p>=.995){
+      atualizarBotao(true);
+      if(solicitada&&peloTeclado)papel.focus({preventScroll:true});
+      solicitada=false;
+    }else atualizarBotao(false);
     if(y < h*.88 && !seen){seen=true;hero.classList.remove('carta-aguarda');}
     const original=clamp(-y/h);
     hero.style.setProperty('--carta-hero-alpha',(1-original).toFixed(4));
@@ -306,6 +333,15 @@
     hero.classList.toggle('carta-aguarda',!reduce.matches&&!seen);
     paint();
   }
+  link.addEventListener('click',event=>{
+    if (event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || reduce.matches || aberta) return;
+    event.preventDefault();
+    solicitada=true;
+    peloTeclado=event.detail===0;
+    const rect=abertura.getBoundingClientRect();
+    const pos=window.scrollY+rect.top+Math.max(1,rect.height-window.innerHeight)*.76;
+    window.scrollTo({top:Math.round(pos),behavior:'smooth'});
+  });
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule,{passive:true});
   reduce.addEventListener?.('change',mode);
