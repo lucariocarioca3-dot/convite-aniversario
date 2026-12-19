@@ -11,19 +11,119 @@
     <!-- Nosso CSS -->
     <link rel="stylesheet" href="./estilo.css">
     <meta name="robots" content="noindex, nofollow">
+
+<style id="estilo-entrada-carta">
+/* Entrada em envelope. Os seletores ficam restritos à abertura e ao hero original. */
+#entrada-carta{
+  --abrir:1;--subir:1;--soltar:1;--papel:#fff4e4;--borda:#b78e78;
+  position:relative;isolation:isolate;color:var(--papel);
+  background:radial-gradient(ellipse at 50% 48%,#753246 0%,#481424 45%,#2c0a14 100%);
+  overflow:clip;
+}
+#entrada-carta.com-movimento{--abrir:0;--subir:0;--soltar:0;height:160vh;height:160svh;overflow:visible}
+#entrada-carta .carta-palco{min-height:86vh;min-height:86svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
+#entrada-carta.com-movimento .carta-palco{position:sticky;top:0;min-height:100vh;min-height:100svh}
+#entrada-carta .carta-palco::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,#b2737240,transparent 64%),repeating-linear-gradient(114deg,#ffffff04 0 1px,transparent 1px 4px)
+}
+#entrada-carta .carta-palco::after{
+  content:"";position:absolute;pointer-events:none;inset:clamp(11px,2vw,32px);
+  border:1px solid #d9b6993f;box-shadow:0 0 0 4px #4e1c2464,0 0 0 5px #d9b69924
+}
+#entrada-carta .carta-centro{
+  display:flex;flex-direction:column;align-items:center;text-align:center;width:min(88vw,640px);
+  padding:clamp(4.2rem,13vh,9rem) 0 clamp(3rem,10vh,7rem)
+}
+#entrada-carta .carta-moldura{
+  position:relative;width:min(100%,550px,72vh);aspect-ratio:1.59;perspective:1100px;
+  margin-top:clamp(1rem,8vh,6rem);filter:drop-shadow(0 28px 20px #200811b0)
+}
+#entrada-carta .carta-corpo,#entrada-carta .carta-frente,#entrada-carta .carta-aba{position:absolute;inset:0;border-radius:5px}
+#entrada-carta .carta-corpo{
+  z-index:1;border:1px solid #9e6370;background:linear-gradient(145deg,#5e2735,#34121b);
+  box-shadow:inset 0 0 0 3px #b46f7c2d,inset 0 0 33px #1d07148c
+}
+#entrada-carta .carta-papel{
+  position:absolute;z-index:3;inset:9% 7%;display:grid;place-content:center;gap:.45rem;
+  padding:6%;overflow:hidden;text-align:center;color:#4c1421;
+  border:1px solid #d9bca3;border-radius:3px;box-shadow:0 6px 14px #1e091a92,inset 0 0 16px #96735c44;
+  background:repeating-linear-gradient(44deg,#aa826709 0 1px,transparent 1px 4px),radial-gradient(ellipse at 62% 32%,#fff8ec,#f4e2c9);
+  transform:translate3d(0,calc(-70% * var(--subir)),0) rotate(calc(-2deg * var(--subir)))
+}
+#entrada-carta .carta-papel::before{content:"";position:absolute;inset:7px;border:1px solid #8b635568;box-shadow:0 0 0 3px #fff2dd,inset 0 0 0 3px #f0dcc5;pointer-events:none}
+#entrada-carta .carta-papel span{font:700 clamp(.52rem,1.5vw,.73rem) Lato,Arial,sans-serif;letter-spacing:.19em;line-height:1.3}
+#entrada-carta .carta-papel strong{font:400 clamp(1.65rem,6.8vw,4.25rem)/1.02 "Great Vibes",Georgia,serif;color:#4c1421;text-shadow:0 1px #fff7e9}
+#entrada-carta .carta-frente{
+  z-index:4;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+  border:1px solid #b16b78;
+  background:
+    linear-gradient(146deg,transparent 49.4%,#471a298c 50%,#b77d8244 50.5%,transparent 51.1%) bottom left/50% 85% no-repeat,
+    linear-gradient(214deg,transparent 49.4%,#471a298c 50%,#b77d8244 50.5%,transparent 51.1%) bottom right/50% 85% no-repeat,
+    repeating-linear-gradient(40deg,#ffffff05 0 1px,transparent 1px 3px),
+    linear-gradient(150deg,#a85b70,#703049 58%,#532235)
+}
+#entrada-carta .carta-aba{
+  z-index:5;bottom:37%;clip-path:polygon(0 0,100% 0,50% 100%);
+  background:repeating-linear-gradient(117deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(155deg,#b16b7b,#7e3a50 64%,#623046);
+  transform-origin:top;transform:rotateX(calc(-177deg * var(--abrir)));border:1px solid #b77a85;
+  box-shadow:inset 0 2px 4px #f2c5ca57
+}
+#entrada-carta.aba-alta .carta-aba{z-index:2}
+#entrada-carta .carta-selo{
+  position:absolute;z-index:6;top:60%;left:50%;width:clamp(42px,11vw,75px);aspect-ratio:1;display:grid;place-items:center;
+  border-radius:44% 55% 48% 52% / 49% 46% 54% 51%;border:1px solid #a64f5e;color:#f5d1c3;
+  background:radial-gradient(circle at 39% 26%,#b66172,#832b46 52%,#5b1630);
+  box-shadow:inset 0 2px 5px #f5b6aa66,inset 0 -4px 6px #4915268c,0 4px 10px #301019aa;
+  transform:translate(-50%,calc(-50% + var(--soltar)*34px)) rotate(calc(var(--soltar)*14deg));opacity:calc(1 - var(--soltar))
+}
+#entrada-carta .carta-selo::before{content:"";position:absolute;inset:10%;border:1px solid #5f1d35;border-radius:50%;box-shadow:0 1px #c2737d}
+#entrada-carta .carta-selo b{font:400 clamp(1.5rem,5vw,3rem)/1 "Great Vibes",Georgia,serif;text-shadow:0 1px #4c1421}
+#entrada-carta .carta-abrir{
+  z-index:7;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  margin:clamp(1.15rem,4vh,2.7rem) 0 .5rem;padding:.5rem 1.35rem;border:1px solid #d9b6999c;
+  color:var(--papel);font:700 .9rem Lato,Arial,sans-serif;text-decoration:none;background:#2e0b1b55
+}
+#entrada-carta .carta-abrir:hover{background:var(--papel);color:#4c1421}
+#entrada-carta .carta-abrir:focus-visible{outline:2px solid var(--papel);outline-offset:4px}
+#entrada-carta .carta-instrucao{color:#e9cbd1;margin:0;font:400 .79rem Lato,Arial,sans-serif}
+#convite-principal.carta-pos-hero .hero-conteudo{opacity:var(--carta-hero-alpha,1)!important;transform:translateY(var(--carta-hero-y,0px))!important}
+#convite-principal.carta-aguarda .fade-in{animation-play-state:paused}
+@media (max-width:600px){#entrada-carta.com-movimento{height:145svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
+@media (prefers-reduced-motion:reduce){
+  #entrada-carta.com-movimento{height:auto}#entrada-carta .carta-instrucao{display:none}
+  #entrada-carta.com-movimento .carta-palco{position:relative;min-height:72svh}
+  #entrada-carta.com-movimento{--abrir:1;--subir:1;--soltar:1}
+  #convite-principal.carta-pos-hero .hero-conteudo{opacity:1!important;transform:none!important}
+  #convite-principal.carta-aguarda .fade-in{animation-play-state:running}
+}
+</style>
 </head>
 <body>
+<!-- Abertura em envelope, separada do conteúdo original -->
+<section id="entrada-carta" aria-label="Abra o convite de aniversário">
+  <div class="carta-palco"><div class="carta-centro">
+    <div class="carta-moldura">
+      <div class="carta-corpo" aria-hidden="true"></div>
+      <div class="carta-papel"><span>18 ANOS DE EMANUELLY</span><strong>Você está convidado!</strong><span>24 DE ABRIL DE 2027</span></div>
+      <div class="carta-frente" aria-hidden="true"></div><div class="carta-aba" aria-hidden="true"></div>
+      <div class="carta-selo" aria-hidden="true"><b>E</b></div>
+    </div>
+    <a class="carta-abrir" href="#convite-principal">Abrir o convite</a>
+    <p class="carta-instrucao">Role para abrir a carta</p>
+  </div></div>
+</section>
 
     <!-- ============================================ -->
     <!-- HERO SECTION - Parte principal da página     -->
     <!-- ============================================ -->
-    <section class="hero">
+    <section class="hero" id="convite-principal">
         <div class="hero-conteudo">
             <p class="hero-subtitulo fade-in">Você está convidado(a) para a festa de</p>
             <h1 class="hero-nome fade-in delay-1">Emanuelly</h1>
             <p class="hero-sobrenome fade-in delay-2">Della Noce Nonato Ribeiro</p>
             <div class="hero-divider fade-in delay-3"></div>
-            <p class="hero-aniversario fade-in delay-4">comemora seus anos</p>
+            <p class="hero-aniversario fade-in delay-4">comemora seus</p>
             <div class="hero-idade fade-in delay-5">
                 <span class="numero-idade" id="idade">18</span>
                 <span class="texto-idade">anos</span>
@@ -169,5 +269,48 @@
 
     <!-- JavaScript -->
     <script src="./main.js"></script>
+<script id="animacao-entrada-carta">
+(() => {
+  const abertura=document.getElementById('entrada-carta');
+  const hero=document.getElementById('convite-principal');
+  if(!abertura||!hero||!window.matchMedia)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  let pending=false, seen=false;
+  hero.classList.add('carta-pos-hero');
+  function paint(){
+    pending=false;
+    const h=window.innerHeight, y=hero.getBoundingClientRect().top;
+    if(reduce.matches){
+      abertura.classList.remove('com-movimento');
+      abertura.classList.add('aba-alta');
+      hero.classList.remove('carta-aguarda');
+      return;
+    }
+    const rect=abertura.getBoundingClientRect();
+    const p=clamp(-rect.top/Math.max(1,rect.height-h));
+    const flap=smooth((p-.12)/.49), paper=smooth((p-.32)/.56), seal=smooth(p/.25);
+    abertura.style.setProperty('--abrir',flap.toFixed(4));
+    abertura.style.setProperty('--subir',paper.toFixed(4));
+    abertura.style.setProperty('--soltar',seal.toFixed(4));
+    abertura.classList.toggle('aba-alta',flap>.54);
+    if(y < h*.88 && !seen){seen=true;hero.classList.remove('carta-aguarda');}
+    const original=clamp(-y/h);
+    hero.style.setProperty('--carta-hero-alpha',(1-original).toFixed(4));
+    hero.style.setProperty('--carta-hero-y',Math.round(original*h*.3)+'px');
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint);}}
+  function mode(){
+    abertura.classList.toggle('com-movimento',!reduce.matches);
+    hero.classList.toggle('carta-aguarda',!reduce.matches&&!seen);
+    paint();
+  }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule,{passive:true});
+  reduce.addEventListener?.('change',mode);
+  mode();
+})();
+</script>
 </body>
 </html>
