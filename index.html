@@ -86,7 +86,7 @@
   transform:translate(-50%,calc(-50% + var(--soltar)*34px)) rotate(calc(var(--soltar)*14deg));opacity:calc(1 - var(--soltar))
 }
 #entrada-carta .carta-selo::before{content:"";position:absolute;inset:10%;border:1px solid #5f1d35;border-radius:50%;box-shadow:0 1px #c2737d}
-#entrada-carta .carta-selo b{font:400 clamp(1.5rem,5vw,3rem)/1 "Great Vibes",Georgia,serif;text-shadow:0 1px #4c1421}
+#entrada-carta .carta-selo b{font:400 clamp(1.5rem,5vw,3rem)/1 "Great Vibes",Georgia,serif;text-shadow:0 1px #4c1421;transform:translateY(3px)}
 #entrada-carta .carta-abrir{
   z-index:7;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;
   margin:clamp(1.15rem,4vh,2.7rem) 0 .5rem;padding:.5rem 1.35rem;border:1px solid #d9b6999c;
@@ -94,12 +94,11 @@
 }
 #entrada-carta .carta-abrir:hover{background:var(--papel);color:#4c1421}
 #entrada-carta .carta-abrir:focus-visible{outline:2px solid var(--papel);outline-offset:4px}
-#entrada-carta .carta-instrucao{position:relative;z-index:7;color:#e2eadc;margin:0;font:400 .79rem Lato,Arial,sans-serif}
 #convite-principal.carta-pos-hero .hero-conteudo{opacity:var(--carta-hero-alpha,1)!important;transform:translateY(var(--carta-hero-y,0px))!important}
 #convite-principal.carta-aguarda .fade-in{animation-play-state:paused}
 @media (max-width:600px){#entrada-carta.com-movimento{height:195svh}#entrada-carta .carta-centro{width:calc(100vw - 34px)}#entrada-carta .carta-moldura{width:min(100%,62vh)}}
 @media (prefers-reduced-motion:reduce){
-  #entrada-carta.com-movimento{height:auto}#entrada-carta .carta-instrucao{display:none}
+  #entrada-carta.com-movimento{height:auto}
   #entrada-carta.com-movimento .carta-palco{position:relative;min-height:72svh}
   #entrada-carta.com-movimento{--abrir:1;--subir:1;--soltar:1;--repouso:1}
   #convite-principal.carta-pos-hero .hero-conteudo{opacity:1!important;transform:none!important}
@@ -146,7 +145,6 @@
       <div class="carta-selo" aria-hidden="true"><b>E</b></div>
     </div>
     <a class="carta-abrir" href="#convite-principal">Abrir o convite</a>
-    <p class="carta-instrucao">Role para abrir a carta</p>
   </div></div>
 </section>
 
@@ -313,7 +311,7 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const select=name=>abertura.querySelector('.carta-'+name);
   const papel=select('papel'), selo=select('selo'), aba=select('aba'), verso=select('aba-verso');
-  const frente=select('frente'), corpo=select('corpo'), link=select('abrir'), dica=select('instrucao');
+  const frente=select('frente'), corpo=select('corpo'), link=select('abrir');
   const parts=[papel,selo,aba,verso,frente,corpo];
   const clamp=x=>Math.min(1,Math.max(0,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
@@ -324,9 +322,7 @@
   function botao(full){
     aberta=full;
     const label=full?'Continuar para a festa':'Abrir o convite';
-    const hint=full?'Leia a carta e role para continuar':'Role para abrir a carta';
     if(link.textContent!==label)link.textContent=label;
-    if(dica.textContent!==hint)dica.textContent=hint;
   }
   function dimensions(){
     viewport=innerHeight;
