@@ -207,6 +207,14 @@ body #convite-principal .hero-conteudo::before{
   mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat
 }
 @media(max-width:430px){body #convite-principal .hero-conteudo{padding-inline:clamp(1.55rem,11vw,2.8rem)}}
+
+/* Azul e tinta amostrados da capa do PDF; a rolagem usa o mesmo azul da seção. */
+:root{--carta-fundo-mensagem:#a4b6ca;--carta-tinta-mensagem:#364462}
+body #convite-principal,
+body #entrada-carta .carta-transicao{background:var(--carta-fundo-mensagem)}
+body #convite-principal :is(.hero-conteudo,.hero-sobrenome,.hero-nome,.hero-aniversario,.hero-idade,.numero-idade,.texto-idade,.bolo-editorial,.scroll-indicator span){color:var(--carta-tinta-mensagem)}
+body #convite-principal .hero-divider{background:linear-gradient(90deg,transparent,var(--carta-tinta-mensagem),transparent)}
+body #convite-principal .scroll-arrow{border-color:var(--carta-tinta-mensagem)}
 </style>
 </head>
 <body>
