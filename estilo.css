@@ -1472,3 +1472,21 @@ body {
 .page-confirmacao { accent-color: #315443; }
 .page-confirmacao select.campo-input option:checked { color: #fff; background-color: #315443; }
 :where(a, button, input, select, textarea) { -webkit-tap-highlight-color: rgba(49, 84, 67, .16); }
+
+/* Formas alongadas, com cantos retos, no convite e na confirmação. */
+body #entrada-carta :is(.carta-corpo,.carta-frente,.carta-aba,.carta-aba-verso,.carta-papel,.carta-selo,.carta-abrir),
+body #entrada-carta .carta-selo::before,
+body #entrada-carta .carta-transicao,
+body #convite-principal .hero-conteudo,
+body #informacoes :is(.info-card,.info-card-icone,.btn-maps),
+body #contador :is(.contador-item,.contador-numero),
+body #convite :is(.convite-card,.btn-principal),
+body.page-confirmacao :is(.header-voltar,.container-sm,.form-confirmacao,.campo-input,.radio-option,.radio-custom,.item-acompanhante,.acao-acompanhante,.mensagem-sucesso,.btn-enviar,.btn-principal),
+body.page-confirmacao .radio-custom::after {border-radius:0}
+body #entrada-carta .carta-selo{aspect-ratio:1.5}
+body #entrada-carta .carta-transicao{height:160vmax;margin:-80vmax 0 0 -105.5vmax}
+body #informacoes .info-card-icone{width:76px;height:48px}
+body #informacoes .info-card-icone svg{width:29px;height:29px}
+body.page-confirmacao .radio-custom{width:26px;height:16px}
+body.page-confirmacao .radio-option input:checked ~ .radio-custom::after{width:14px;height:6px}
+body.page-confirmacao .radio-option input:focus-visible ~ .radio-custom{outline:2px solid var(--azul-escuro);outline-offset:3px}
