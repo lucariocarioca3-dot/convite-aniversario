@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./estilo.css">
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site">
-    <script defer src="./confirmar.js"></script>
+    <script defer src="./confirmar.js?v=opcoes-crianca"></script>
     <style>
         body.page-confirmacao {
             --branco: #f9fbff;
@@ -48,6 +48,19 @@
             height: 1px;
             opacity: 0;
         }
+        body.page-confirmacao .radio-custom { width: 20px; height: 20px; }
+        body.page-confirmacao .radio-option input:checked ~ .radio-custom::after {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .page-confirmacao .tipo-acompanhante { border: 0; min-inline-size: 0; }
+        .page-confirmacao .tipo-acompanhante .radio-group {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: .5rem;
+        }
+        .page-confirmacao .tipo-acompanhante .radio-option { min-height: 44px; }
         .page-confirmacao .campo-input:focus { box-shadow: 0 0 0 3px #36446235; }
         .page-confirmacao .campo-input::placeholder { color: #52617a; }
         body.page-confirmacao select.campo-input option:checked { background: #364462; }
