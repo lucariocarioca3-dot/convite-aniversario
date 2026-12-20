@@ -221,6 +221,39 @@ body #entrada-carta .carta-transicao{background:var(--carta-fundo-mensagem)}
 body #convite-principal :is(.hero-conteudo,.hero-sobrenome,.hero-nome,.hero-aniversario,.hero-idade,.numero-idade,.texto-idade,.bolo-editorial,.scroll-indicator span){color:var(--carta-tinta-mensagem)}
 body #convite-principal .hero-divider{background:linear-gradient(90deg,transparent,var(--carta-tinta-mensagem),transparent)}
 body #convite-principal .scroll-arrow{border-color:var(--carta-tinta-mensagem)}
+
+/* Seção de festa à fantasia */
+#festa-fantasia{
+  color:#364462;background:#f6efe4;padding:clamp(3rem,7vw,6.25rem) clamp(1.15rem,5vw,3.25rem);
+  border-block:1px solid #36446227;
+}
+#festa-fantasia .fantasia-miolo{
+  max-width:68rem;margin:auto;display:grid;align-items:center;gap:clamp(1.6rem,4.7vw,4.75rem);
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);
+}
+#festa-fantasia .fantasia-etiqueta{
+  display:flex;align-items:center;gap:.6rem;margin:0 0 .75rem;color:#652b39;
+  font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+}
+#festa-fantasia .fantasia-etiqueta::before{content:"✦";font-size:.85rem}
+#festa-fantasia h2{
+  margin:0;font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(2.35rem,5.3vw,4.15rem);font-weight:700;line-height:1.04;letter-spacing:-.025em;
+}
+#festa-fantasia .fantasia-subtitulo{margin:.95rem 0 0;font-size:clamp(1.02rem,2.4vw,1.22rem);line-height:1.5}
+#festa-fantasia figure{
+  margin:0;min-width:0;padding:clamp(.38rem,1.1vw,.65rem);
+  background:#fffaf3;border:1px solid #36446232;border-radius:.55rem;box-shadow:0 10px 32px #24314a14;
+}
+#festa-fantasia img{display:block;width:100%;height:auto;border-radius:.27rem}
+#festa-fantasia figcaption{
+  padding:.55rem .2rem .12rem;text-align:center;font-size:.7rem;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700;line-height:1.4;
+}
+@media(max-width:710px){
+  #festa-fantasia .fantasia-miolo{grid-template-columns:1fr;max-width:31rem;text-align:center}
+  #festa-fantasia .fantasia-etiqueta{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -254,6 +287,21 @@ body #convite-principal .scroll-arrow{border-color:var(--carta-tinta-mensagem)}
         <div class="scroll-indicator">
             <span>role para baixo</span>
             <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+
+    <section id="festa-fantasia" aria-labelledby="festa-fantasia-titulo">
+        <div class="fantasia-miolo">
+            <div class="fantasia-texto">
+                <p class="fantasia-etiqueta">O tema da festa</p>
+                <h2 id="festa-fantasia-titulo">Festa à fantasia</h2>
+                <p class="fantasia-subtitulo"><strong>Traga sua fantasia!</strong> Vale um personagem, uma máscara ou uma ideia inventada por você.</p>
+            </div>
+            <figure>
+                <img src="./assets/inspiracao-festa-fantasia.webp" width="1050" height="700" loading="lazy" decoding="async" alt="Três inspirações de fantasia: fada com asas azuis, mágico de cartola e máscara de baile.">
+                <figcaption>Ideias pra se inspirar</figcaption>
+            </figure>
         </div>
     </section>
 
