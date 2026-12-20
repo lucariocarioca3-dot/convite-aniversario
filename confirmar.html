@@ -10,6 +10,66 @@
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site">
     <script defer src="./confirmar.js"></script>
+    <style>
+        body.page-confirmacao {
+            --branco: #f9fbff;
+            --preto: #24314a;
+            --dourado: #364462;
+            --dourado-claro: #e5edf7;
+            --dourado-escuro: #24314a;
+            --azul-escuro: #364462;
+            --cinza-claro: #a4b6ca;
+            --cinza-medio: #8295af;
+            --cinza-texto: #364462;
+            --verde: #364462;
+            color: var(--preto);
+            accent-color: #364462;
+        }
+        body.page-confirmacao .header-confirmacao {
+            --dourado: #e5edf7;
+            --dourado-claro: #fff;
+            flex-wrap: wrap;
+            padding: 1rem clamp(1rem, 5vw, 2rem);
+        }
+        .page-confirmacao .form-section { padding: clamp(1.5rem, 6vw, 3rem) 0; }
+        .page-confirmacao .form-intro { margin-bottom: 1.5rem; }
+        .page-confirmacao :is(.form-confirmacao, .mensagem-sucesso) { padding: clamp(1rem, 5vw, 2.5rem); }
+        .page-confirmacao .aviso-previa, .page-confirmacao .item-acompanhante {
+            background: #edf3fa;
+            border: 1px solid #9eb0c6;
+        }
+        .page-confirmacao .item-acompanhante { padding: .875rem; }
+        .page-confirmacao .item-acompanhante .campo-grupo { margin: .85rem 0 0; }
+        .page-confirmacao .radio-option { position: relative; min-width: 0; padding: .8rem; }
+        .page-confirmacao .radio-option input {
+            display: block;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+        .page-confirmacao .campo-input:focus { box-shadow: 0 0 0 3px #36446235; }
+        .page-confirmacao .campo-input::placeholder { color: #52617a; }
+        body.page-confirmacao select.campo-input option:checked { background: #364462; }
+        .page-confirmacao :is(.btn-enviar, .btn-principal) { box-shadow: 0 4px 15px #24314a35; }
+        .page-confirmacao :is(.btn-enviar, .btn-principal):hover { box-shadow: 0 6px 20px #24314a48; }
+        .page-confirmacao :is(a, button, input, select) { -webkit-tap-highlight-color: #36446224; }
+        .page-confirmacao #rsvp-erro {
+            margin-bottom: .75rem;
+            padding: .7rem .9rem;
+            border-left: 3px solid #983340;
+            background: #fff1f3;
+            color: #74202d;
+        }
+        @media (max-width: 480px) {
+            .page-confirmacao .linha-acompanhante { flex-wrap: wrap; }
+            .page-confirmacao .linha-acompanhante input { flex: 1 1 100%; }
+            .page-confirmacao .radio-group { gap: .6rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-confirmacao :is(.fade-in, .fade-in-up, .sucesso-icon) { animation: none; opacity: 1; }
+        }
+    </style>
 </head>
 <body class="page-confirmacao">
 
@@ -42,7 +102,7 @@
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
                         </svg>
                     </div>
-                    <h2>Teste concluído!</h2>
+                    <h2>Resposta recebida!</h2>
                     <p id="rsvp-acompanhante" hidden></p>
                     <p>Sua resposta foi salva.</p>
                     <a href="./" class="btn-principal" style="margin-top: 20px;">
@@ -100,10 +160,10 @@
 
                     <!-- Campo: Vai comparecer? -->
                     <div class="campo-grupo fade-in-up delay-2">
-                        <label class="campo-label">
+                        <span class="campo-label" id="pergunta-presenca">
                             Vai comparecer? <span class="obrigatorio">*</span>
-                        </label>
-                        <div class="radio-group">
+                        </span>
+                        <div class="radio-group" role="radiogroup" aria-labelledby="pergunta-presenca" aria-required="true">
                             <label class="radio-option">
                                 <input type="radio" name="vai_comparecer" value="Sim" id="sim"
                                      required>
