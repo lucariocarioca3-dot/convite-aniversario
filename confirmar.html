@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./estilo.css">
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site">
-    <script defer src="./confirmar.js?v=opcoes-crianca"></script>
+    <script defer src="./confirmar.js?v=prazo-rsvp-2027"></script>
     <style>
         body.page-confirmacao {
             --branco: #f9fbff;
@@ -33,6 +33,7 @@
         }
         .page-confirmacao .form-section { padding: clamp(1.5rem, 6vw, 3rem) 0; }
         .page-confirmacao .form-intro { margin-bottom: 1.5rem; }
+        .page-confirmacao #rsvp-prazo-encerrado[hidden] { display: none !important; }
         .page-confirmacao .aviso-prazo {
             margin: 1.25rem 0 0;
             padding: .9rem 1.1rem;
@@ -121,6 +122,19 @@
 
             
 
+                <!-- Encerramento automático das confirmações -->
+                <section id="rsvp-prazo-encerrado" class="mensagem-sucesso" hidden tabindex="-1" aria-labelledby="rsvp-prazo-titulo">
+                    <div class="sucesso-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h2 id="rsvp-prazo-titulo">Prazo de confirmação encerrado</h2>
+                    <p>O prazo para confirmar presença terminou em 30 de março de 2027. Agradecemos sua compreensão!</p>
+                    <a href="./" class="btn-principal" style="margin-top: 20px;">Voltar para o convite</a>
+                </section>
+                
                 <!-- Mensagem de sucesso -->
                 <div class="mensagem-sucesso" id="rsvp-resultado" hidden role="status" tabindex="-1">
                     <div class="sucesso-icon">
