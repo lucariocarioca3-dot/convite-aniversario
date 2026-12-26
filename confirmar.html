@@ -33,6 +33,19 @@
         }
         .page-confirmacao .form-section { padding: clamp(1.5rem, 6vw, 3rem) 0; }
         .page-confirmacao .form-intro { margin-bottom: 1.5rem; }
+        .page-confirmacao .aviso-prazo {
+            margin: 1.25rem 0 0;
+            padding: .9rem 1.1rem;
+            background: #edf3fa;
+            border: 1px solid #9eb0c6;
+            border-left: 3px solid #364462;
+            border-radius: 6px;
+            color: #24314a;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .page-confirmacao .aviso-prazo strong { display: block; margin-bottom: .2rem; }
+        .page-confirmacao .aviso-prazo p { margin: 0; color: #364462; font-size: .95rem; }
         .page-confirmacao :is(.form-confirmacao, .mensagem-sucesso) { padding: clamp(1rem, 5vw, 2.5rem); }
         .page-confirmacao .aviso-previa, .page-confirmacao .item-acompanhante {
             background: #edf3fa;
@@ -132,6 +145,10 @@
                     <h2>Olá!</h2>
                     <p>Estamos muito felizes em contar com sua presença.
                        Preencha os dados abaixo para confirmar se você virá à festa.</p>
+                    <aside class="aviso-prazo" aria-label="Prazo de confirmação">
+                        <strong>Prazo de confirmação</strong>
+                        <p>Por favor, confirme sua presença até <time datetime="2027-03-30"><strong style="display:inline">30 de março de 2027</strong></time>.</p>
+                    </aside>
                 </div>
 
                 
