@@ -98,9 +98,51 @@ const erro = document.getElementById('rsvp-erro');
 const api = 'https://convite-rsvp-administracao.fragrantmeter64.chatgpt.site/api/rsvp';
 let pending = false;
 let lastAttempt = null;
+const encerrado = document.getElementById('rsvp-prazo-encerrado');
+const prazo = Date.parse('2027-03-31T00:00:00-03:00');
+let prazoFechado = false;
+let relogioServidor = null;
+let estadoConsultado = false;
+function mostrarEncerramento() {
+  prazoFechado = true;
+  if (!resultado.hidden) return; // Mantenha a confirmação já recebida à vista.
+  form.hidden = true;
+  document.querySelector('.form-intro').hidden = true;
+  if (encerrado) {
+    encerrado.hidden = false;
+    encerrado.focus();
+  }
+  enviar.disabled = true;
+}
+function horarioAtual() {
+  return relogioServidor ? relogioServidor.now + (performance.now() - relogioServidor.recebido) : Date.now();
+}
+function conferirPrazo() {
+  if (prazoFechado || horarioAtual() >= prazo) {
+    if (!prazoFechado) mostrarEncerramento();
+    return true;
+  }
+  return false;
+}
+async function consultarPrazo() {
+  try {
+    const res = await fetch(api + '/status', {cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if (!res.ok) throw new Error('Status indisponível');
+    const info = await res.json();
+    if (info.ok !== true || !Number.isFinite(info.now) || info.deadline !== prazo) throw new Error('Status inválido');
+    relogioServidor = {now: info.now, recebido: performance.now()};
+    if (info.closed) mostrarEncerramento();
+  } catch {}
+  estadoConsultado = true;
+  conferirPrazo();
+}
+consultarPrazo();
+setInterval(() => { if (estadoConsultado) conferirPrazo(); }, 1000);
+window.addEventListener('pageshow', consultarPrazo);
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (pending) return;
+  if (pending || conferirPrazo()) return;
   erro.hidden = true;
   const fields = new FormData(form);
   // O painel existente recebe uma lista de nomes. Anexe a indicação ao nome
@@ -119,6 +161,7 @@ form.addEventListener('submit', async event => {
   status.textContent = 'Salvando…';
   try {
     const response = await fetch(api, {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id:lastAttempt.id}),signal:AbortSignal.timeout(20000)});
+    if (response.status === 410) { mostrarEncerramento(); return; }
     if (!response.ok) throw new Error(response.status === 422 ? 'Confira o nome, o telefone e os nomes dos acompanhantes.' : 'Não consegui salvar sua resposta. Tente de novo.');
     if (!(await response.json()).ok) throw new Error('Não consegui salvar sua resposta. Tente de novo.');
     const n = acompanhantes.length;
@@ -135,8 +178,8 @@ form.addEventListener('submit', async event => {
     erro.hidden = false;
   } finally {
     pending = false;
-    enviar.disabled = false;
+    enviar.disabled = prazoFechado;
     status.textContent = 'Confirmar';
   }
 });
-enviar.disabled = false;
+enviar.disabled = prazoFechado;
